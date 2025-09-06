@@ -1,6 +1,5 @@
 package com.hotelReservationSystem.HotelReservationSystem.service;
 
-import com.crs.feign.CustomerClient;
 import com.crs.feign.HotelClient;
 import com.crs.feign.PaymentClient;
 import com.crs.model.dto.EditReservationRequestDto;
@@ -31,8 +30,6 @@ class ReservationServiceTest {
     @Mock
     private HotelClient hotelClient;
 
-    @Mock
-    private CustomerClient customerClient;
 
     @Mock
     private PaymentClient paymentClient;
@@ -64,7 +61,7 @@ class ReservationServiceTest {
         when(reservationRepository.existsByHotelIdAndRoomIdAndDateRange(anyInt(), anyInt(), any(), any())).thenReturn(false);
         when(reservationRepository.save(any(Reservation.class))).thenAnswer(i -> i.getArguments()[0]);
 
-        Reservation result = reservationService.reserveRoom(request, "token");
+        Reservation result = reservationService.reserveRoom(request);
 
         assertNotNull(result);
         assertEquals(10, result.getCustomerId());

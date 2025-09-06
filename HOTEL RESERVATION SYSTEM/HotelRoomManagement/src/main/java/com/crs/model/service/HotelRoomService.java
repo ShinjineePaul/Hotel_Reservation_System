@@ -19,7 +19,6 @@ public interface HotelRoomService {
     List<RoomDTO> getRoomsByHotel(Integer hotelId);
 
     boolean existsByHotelId(Integer hotelId);
-    void validateAdmin(String token);
 
     List<String> getHotelSuggestions(String query);
     List<HotelSearchResponseDTO> searchHotels(String query);

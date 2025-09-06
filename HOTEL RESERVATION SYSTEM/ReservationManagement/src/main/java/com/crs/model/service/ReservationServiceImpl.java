@@ -28,13 +28,13 @@ import java.util.List;
 public class ReservationServiceImpl implements ReservationService {
 
     @Autowired
-    private final ReservationRepository reservationRepository;
+    private ReservationRepository reservationRepository;
 
     @Autowired
-    private final HotelClient hotelClient;
+    private HotelClient hotelClient;
 
     @Autowired
-    private final PaymentClient paymentClient;  
+    private PaymentClient paymentClient;  
 
     @EventListener(ApplicationReadyEvent.class)
     public void updateCompletedReservationsOnStartup() {
@@ -42,7 +42,7 @@ public class ReservationServiceImpl implements ReservationService {
     }
 
     @Override
-    public Reservation reserveRoom(ReserveRoomRequestDto request, String token) {
+    public Reservation reserveRoom(ReserveRoomRequestDto request) {
         
         List<RoomDto> availableRooms = hotelClient.getRoomsByHotelAndType(
                 request.getHotelId(), request.getRoomType()
@@ -110,12 +110,8 @@ public class ReservationServiceImpl implements ReservationService {
 
         Status status = reservation.getStatus();
 
-        if (status == Status.BOOKED) {
-            throw new CustomException("BOOKED reservations cannot be edited.");
-        } else if (status == Status.COMPLETED) {
-            throw new CustomException("COMPLETED reservations cannot be edited.");
-        } else if (status == Status.CANCELLED) {
-            throw new CustomException("CANCELLED reservations cannot be edited.");
+        if (status == Status.BOOKED || status == Status.COMPLETED || status == Status.CANCELLED) {
+            throw new CustomException(status + " reservations cannot be edited.");
         }
 
         List<RoomDto> availableRooms = hotelClient.getRoomsByHotelAndType(

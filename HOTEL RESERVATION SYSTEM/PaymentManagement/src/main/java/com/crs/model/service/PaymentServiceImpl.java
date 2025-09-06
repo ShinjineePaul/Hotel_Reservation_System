@@ -1,7 +1,6 @@
 package com.crs.model.service;
 
 import com.crs.feign.ReservationClient;
-import com.crs.feign.UserRoleClient;
 import com.crs.feign.RoomClient;
 import com.crs.model.dto.InitiatePaymentDto;
 import com.crs.model.dto.PaymentResponseDto;
@@ -26,9 +25,6 @@ public class PaymentServiceImpl implements PaymentService {
 
     @Autowired
     private PaymentRepository paymentRepository;
-
-    @Autowired
-    private UserRoleClient userRoleClient;
 
     @Autowired
     private ReservationClient reservationClient;
@@ -76,7 +72,7 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
     @Override
-    public PaymentResponseDto processPayment(ProcessPaymentDto dto, String token) {
+    public PaymentResponseDto processPayment(ProcessPaymentDto dto) {
 
         Payment payment = getPaymentByReservationId(dto.getReservationId());
 
@@ -84,7 +80,7 @@ public class PaymentServiceImpl implements PaymentService {
         payment.setPaymentStatus(dto.getPaymentStatus());
         Payment updatedPayment = paymentRepository.save(payment);
 
-        reservationClient.updateReservationStatusBasedOnPayment(dto.getReservationId(), token);
+        reservationClient.updateReservationStatusBasedOnPayment(dto.getReservationId());
 
         return new PaymentResponseDto(
                 updatedPayment.getPaymentId(),
@@ -99,14 +95,7 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
     @Override
-    public PaymentResponseDto getPaymentById(int paymentId, String token) {
-        boolean isAdmin = userRoleClient.isAdmin(token);
-        boolean isCustomer = userRoleClient.isCustomer(token);
-
-        if (!isAdmin && !isCustomer) {
-            throw new CustomException("Access Denied: Only admins or customers can view payment details.");
-        }
-
+    public PaymentResponseDto getPaymentById(int paymentId) {
         Payment payment = paymentRepository.findById(paymentId)
                 .orElseThrow(() -> new CustomException("Payment not found with ID: " + paymentId));
 
@@ -123,11 +112,7 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
     @Override
-    public Set<PaymentResponseDto> getAllPayments(String token) {
-        if (!userRoleClient.isAdmin(token)) {
-            throw new CustomException("Access Denied: Only admins can view all payments.");
-        }
-
+    public Set<PaymentResponseDto> getAllPayments() {
         List<Payment> payments = paymentRepository.findAll();
         Set<PaymentResponseDto> dtos = new LinkedHashSet<>();
         for (Payment payment : payments) {

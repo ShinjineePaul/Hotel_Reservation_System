@@ -26,14 +26,13 @@ public class PaymentController {
     }
 
     @PostMapping("/process")
-    public PaymentResponseDto processPayment(@RequestBody ProcessPaymentDto dto, @RequestHeader("Authorization") String token) {
-        return paymentService.processPayment(dto, token);
+    public PaymentResponseDto processPayment(@RequestBody ProcessPaymentDto dto) {
+        return paymentService.processPayment(dto);
     }
 
     @GetMapping("/{paymentId}")
-    public PaymentResponseDto getPaymentById(@PathVariable int paymentId,
-                                             @RequestHeader("Authorization") String token) {
-        return paymentService.getPaymentById(paymentId, token);
+    public PaymentResponseDto getPaymentById(@PathVariable int paymentId) {
+        return paymentService.getPaymentById(paymentId);
     }
 
     @GetMapping("/reservation/{reservationId}")
@@ -43,8 +42,8 @@ public class PaymentController {
 
     @GetMapping("/admin/All")
     @PreAuthorize("hasRole('ADMIN')")
-    public Set<PaymentResponseDto> getAllPayments(@RequestHeader("Authorization") String token) {
-        return paymentService.getAllPayments(token);
+    public Set<PaymentResponseDto> getAllPayments() {
+        return paymentService.getAllPayments();
     }
     
     @GetMapping("/status/{reservationId}")

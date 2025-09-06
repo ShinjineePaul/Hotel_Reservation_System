@@ -17,7 +17,7 @@ public class JwtService {
 
     private final String secretKey = "dj83HF8sKd92mfL!@#1xZpLQvT7e$Wn9"; // Raw string secret
 
-    public String extractUsername(String token) {
+    public String extractEmail(String token) {
         return getAllClaims(token).getSubject();
     }
 

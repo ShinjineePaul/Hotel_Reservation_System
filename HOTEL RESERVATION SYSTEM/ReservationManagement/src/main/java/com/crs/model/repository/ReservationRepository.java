@@ -9,6 +9,7 @@ import java.util.*;
 
 @Repository
 public interface ReservationRepository extends JpaRepository<Reservation, Integer> {
+
   @Query("""
     SELECT CASE WHEN COUNT(r) > 0 THEN TRUE ELSE FALSE END
     FROM Reservation r
@@ -29,9 +30,17 @@ public interface ReservationRepository extends JpaRepository<Reservation, Intege
 
     List<Reservation> findByCustomerIdAndStatus(Integer customerId, Reservation.Status status);
     
-    @Query("SELECT r FROM Reservation r WHERE r.hotelId = :hotelId " +
-    "AND :date BETWEEN r.checkInDate AND r.checkOutDate " +
-    "AND r.status = com.crs.model.entity.Reservation.Status.BOOKED")
-    List<Reservation> findByHotelIdAndDate(@Param("hotelId") Integer hotelId, @Param("date") LocalDate date);
+    @Query("""
+      SELECT r 
+      FROM Reservation r 
+      WHERE r.hotelId = :hotelId 
+        AND r.checkInDate <= :date
+        AND r.checkOutDate >= :date
+        AND r.status = 'BOOKED'
+""")
+    List<Reservation> findByHotelIdAndDate(
+            @Param("hotelId") Integer hotelId, 
+            @Param("date") LocalDate date
+    );
 
 }

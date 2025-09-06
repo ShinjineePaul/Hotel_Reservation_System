@@ -9,7 +9,6 @@ import com.crs.model.entity.Room.RoomType;
 import com.crs.model.exception.CustomException;
 import com.crs.model.repository.HotelRepository;
 import com.crs.model.repository.RoomRepository;
-import com.crs.feign.AuthFeignClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -27,8 +26,6 @@ public class HotelRoomServiceImpl implements HotelRoomService {
     @Autowired
     private RoomRepository roomRepository;
 
-    @Autowired
-    private AuthFeignClient authFeignClient;
     // ================= HOTEL =================
     @Override
     public HotelDTO addHotel(HotelDTO hotelDTO) {
@@ -204,14 +201,6 @@ public RoomDTO addRoomToHotel(Integer hotelId, RoomDTO roomDTO) {
     public boolean existsByHotelId(Integer hotelId) {
         return hotelRepository.existsByHotelId(hotelId);
     }
-
-
-    public void validateAdmin(String token) {
-        boolean exists = authFeignClient.isAdmin(token);
-        if (!exists) {
-            throw new CustomException("Unauthorized: Admin access required.");
-        }
-    }   
     
     @Override
     public List<String> getHotelSuggestions(String query) {

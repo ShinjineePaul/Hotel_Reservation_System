@@ -14,13 +14,13 @@ public interface PaymentService {
 
     PaymentResponseDto initiatePayment(@RequestBody InitiatePaymentDto dto);
 
-    PaymentResponseDto processPayment(ProcessPaymentDto dto, String token);
+    PaymentResponseDto processPayment(ProcessPaymentDto dto);
 
-    PaymentResponseDto getPaymentById(int paymentId, String token);
+    PaymentResponseDto getPaymentById(int paymentId);
 
     Payment getPaymentByReservationId(Integer reservationId);
 
-    Set<PaymentResponseDto> getAllPayments(String token);
+    Set<PaymentResponseDto> getAllPayments();
 
     PaymentStatus getPaymentStatusByReservationId(Integer reservationId);
 

@@ -93,14 +93,12 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public boolean customerExistsById(Integer customerId) {
-        return userRepository.findById(customerId)
-                .filter(user -> user.getRole().equals("CUSTOMER"))
-                .isPresent();
+        return customerRepository.existsById(customerId);
     }
 
     @Override
     public boolean adminExistsById(Integer adminId) {
-        return customerRepository.existsById(adminId);
+        return adminRepository.existsById(adminId);
     }
     
     @Override

@@ -14,9 +14,9 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .csrf(AbstractHttpConfigurer::disable)   // disable CSRF
+            .csrf(AbstractHttpConfigurer::disable)   
             .authorizeHttpRequests(auth -> auth
-                .anyRequest().permitAll()             // allow all requests without auth
+                .anyRequest().permitAll()             
             );
         return http.build();
     }

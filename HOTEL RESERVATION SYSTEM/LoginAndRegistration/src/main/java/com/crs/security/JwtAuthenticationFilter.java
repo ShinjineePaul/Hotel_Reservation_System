@@ -40,7 +40,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         try {
             email = jwtService.extractEmail(token);
         } catch (Exception e) {
-            // Optional: log or handle token parsing issues
             filterChain.doFilter(request, response);
             return;
         }

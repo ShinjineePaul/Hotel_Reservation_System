@@ -2,7 +2,6 @@ package com.hotelReservationSystem.HotelReservationSystem.service;
 
 import com.crs.feign.ReservationClient;
 import com.crs.feign.RoomClient;
-import com.crs.feign.UserRoleClient;
 import com.crs.model.dto.*;
 import com.crs.model.entity.Payment;
 import com.crs.model.entity.Payment.PaymentMethod;
@@ -31,9 +30,6 @@ public class PaymentServiceTest {
 
     @Mock
     private PaymentRepository paymentRepository;
-
-    @Mock
-    private UserRoleClient userRoleClient;
 
     @Mock
     private ReservationClient reservationClient;
@@ -117,11 +113,9 @@ public class PaymentServiceTest {
 
     @Test
     void testGetPaymentById_AdminAccess() {
-        when(userRoleClient.isAdmin("test-token")).thenReturn(true);
-        when(userRoleClient.isCustomer("test-token")).thenReturn(false);
         when(paymentRepository.findById(1)).thenReturn(Optional.of(testPayment));
 
-        PaymentResponseDto result = paymentService.getPaymentById(1, "test-token");
+        PaymentResponseDto result = paymentService.getPaymentById(1);
 
         assertNotNull(result);
         assertEquals(1, result.getPaymentId());
@@ -130,23 +124,18 @@ public class PaymentServiceTest {
 
     @Test
     void testGetPaymentById_AccessDenied() {
-        when(userRoleClient.isAdmin("test-token")).thenReturn(false);
-        when(userRoleClient.isCustomer("test-token")).thenReturn(false);
-
         CustomException exception = assertThrows(CustomException.class, () ->
-                paymentService.getPaymentById(1, "test-token"));
+                paymentService.getPaymentById(1));
 
         assertEquals("Access Denied: Only admins or customers can view payment details.", exception.getMessage());
     }
 
     @Test
     void testGetPaymentById_NotFound() {
-        when(userRoleClient.isAdmin("test-token")).thenReturn(true);
-        when(userRoleClient.isCustomer("test-token")).thenReturn(false);
         when(paymentRepository.findById(999)).thenReturn(Optional.empty());
 
         CustomException exception = assertThrows(CustomException.class, () ->
-                paymentService.getPaymentById(999, "test-token"));
+                paymentService.getPaymentById(999));
 
         assertEquals("Payment not found with ID: 999", exception.getMessage());
     }
@@ -174,10 +163,9 @@ public class PaymentServiceTest {
 
     @Test
     void testGetAllPayments_AdminAccess() {
-        when(userRoleClient.isAdmin("test-token")).thenReturn(true);
         when(paymentRepository.findAll()).thenReturn(Collections.singletonList(testPayment));
 
-        Set<PaymentResponseDto> result = paymentService.getAllPayments("test-token");
+        Set<PaymentResponseDto> result = paymentService.getAllPayments();
 
         assertNotNull(result);
         assertEquals(1, result.size());
@@ -186,10 +174,8 @@ public class PaymentServiceTest {
 
     @Test
     void testGetAllPayments_AccessDenied() {
-        when(userRoleClient.isAdmin("test-token")).thenReturn(false);
-
         CustomException exception = assertThrows(CustomException.class, () ->
-                paymentService.getAllPayments("test-token"));
+                paymentService.getAllPayments());
 
         assertEquals("Access Denied: Only admins can view all payments.", exception.getMessage());
     }

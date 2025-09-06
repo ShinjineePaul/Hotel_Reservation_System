@@ -27,10 +27,8 @@ public class Reservation {
     private RoomType roomType;
 
     @Column(nullable = false)
-    @FutureOrPresent(message="CheckInDate must be in present or in the future")
     private LocalDate checkInDate;
 
-    @Future(message="CheckOutDate must be in future")
     @Column(nullable = false)
     private LocalDate checkOutDate;
 

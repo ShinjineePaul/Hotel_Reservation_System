@@ -4,7 +4,6 @@ import com.crs.model.dto.HotelSearchResponseDTO;
 import com.crs.model.dto.RoomDTO;
 import com.crs.model.entity.Room;
 import com.crs.model.service.HotelRoomService;
-import com.crs.feign.AuthFeignClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,10 +18,6 @@ public class AdminHotelRoomController {
     @Autowired
     private HotelRoomService hotelRoomService;
 
-    @Autowired
-    private AuthFeignClient authFeignClient;
-
-
     @GetMapping("/hotels")
     public List<HotelDTO> getAllHotels() {
         return hotelRoomService.getAllHotels();
@@ -30,9 +25,7 @@ public class AdminHotelRoomController {
 
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/auth/hotels")
-    public ResponseEntity<?> addHotel(@RequestBody HotelDTO hotelDTO,
-                                      @RequestHeader("Authorization") String token) {
-        validateTokenAsAdmin(token);
+    public ResponseEntity<?> addHotel(@RequestBody HotelDTO hotelDTO) {
         return ResponseEntity.ok(hotelRoomService.addHotel(hotelDTO));
     }
 
@@ -44,9 +37,7 @@ public class AdminHotelRoomController {
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/auth/hotels/{id}")
     public ResponseEntity<?> updateHotel(@PathVariable Integer id,
-                                         @RequestBody HotelDTO hotelDTO,
-                                         @RequestHeader("Authorization") String token) {
-        validateTokenAsAdmin(token);
+                                         @RequestBody HotelDTO hotelDTO) {
         HotelDTO updatedHotel = hotelRoomService.updateHotel(id, hotelDTO);
         return ResponseEntity.ok(updatedHotel);
     }
@@ -73,9 +64,7 @@ public class AdminHotelRoomController {
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping("/auth/rooms/hotel/{hotelId}")
     public ResponseEntity<?> addRoomToHotel(@PathVariable Integer hotelId,
-                                            @RequestBody RoomDTO roomDTO,
-                                            @RequestHeader("Authorization") String token) {
-        validateTokenAsAdmin(token);
+                                            @RequestBody RoomDTO roomDTO) {
         existsHotelById(hotelId);
         return ResponseEntity.ok(hotelRoomService.addRoomToHotel(hotelId, roomDTO));
     }
@@ -88,9 +77,7 @@ public class AdminHotelRoomController {
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/auth/rooms/{roomId}")
     public ResponseEntity<?> updateRoom(@PathVariable Integer roomId,
-                                        @RequestBody RoomDTO roomDTO,
-                                        @RequestHeader("Authorization") String token) {
-        validateTokenAsAdmin(token);
+                                        @RequestBody RoomDTO roomDTO) {
         RoomDTO updatedRoom = hotelRoomService.updateRoom(roomId, roomDTO);
         return ResponseEntity.ok(updatedRoom);
     }
@@ -101,14 +88,6 @@ public class AdminHotelRoomController {
         hotelRoomService.deleteRoom(roomId);
     }
 
-    //  Admin Validation Helper
-    private void validateTokenAsAdmin(String token) {
-        String bearerToken = token.startsWith("Bearer ") ? token : "Bearer " + token;
-        boolean isAdmin = authFeignClient.isAdmin(bearerToken);
-        if (!isAdmin) {
-            throw new RuntimeException("Unauthorized: Invalid Admin Token");
-        }
-    }
     // Public Search APIs (no role required)
     @GetMapping("/hotels/suggestions")
     public List<String> getHotelSuggestions(@RequestParam String query) {

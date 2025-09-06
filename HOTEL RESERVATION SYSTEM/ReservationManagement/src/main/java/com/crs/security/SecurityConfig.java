@@ -23,7 +23,8 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/reservation/exists/**").permitAll()
+                        .requestMatchers("/reservation/updateStatus/**").permitAll()
+                        .requestMatchers("/reservation/searchByHotelAndDate/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(sess -> sess.sessionCreationPolicy(SessionCreationPolicy.STATELESS))

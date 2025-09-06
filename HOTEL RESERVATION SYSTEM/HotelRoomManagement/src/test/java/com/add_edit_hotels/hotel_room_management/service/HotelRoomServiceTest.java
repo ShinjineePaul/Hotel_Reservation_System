@@ -1,6 +1,4 @@
 package com.add_edit_hotels.hotel_room_management.service;
-
-import com.crs.feign.AuthFeignClient;
 import com.crs.model.dto.HotelDTO;
 import com.crs.model.dto.RoomDTO;
 import com.crs.model.entity.Hotel;
@@ -31,9 +29,6 @@ class HotelRoomServiceTest {
 
     @Mock
     private RoomRepository roomRepository;
-
-    @Mock
-    private AuthFeignClient authFeignClient;
 
     @InjectMocks
     private HotelRoomServiceImpl hotelRoomService;
@@ -255,21 +250,6 @@ class HotelRoomServiceTest {
         List<RoomDTO> rooms = hotelRoomService.getRoomsByHotelAndType(1, RoomType.SINGLE);
         assertEquals(1, rooms.size());
         assertEquals(RoomType.SINGLE, rooms.get(0).getRoomType());
-    }
-
-    // ================= ADMIN VALIDATION =================
-
-    @Test
-    void testValidateAdminSuccess() {
-        when(authFeignClient.isAdmin("token")).thenReturn(true);
-        assertDoesNotThrow(() -> hotelRoomService.validateAdmin("token"));
-    }
-
-    @Test
-    void testValidateAdminFailure() {
-        when(authFeignClient.isAdmin("token")).thenReturn(false);
-        CustomException ex = assertThrows(CustomException.class, () -> hotelRoomService.validateAdmin("token"));
-        assertEquals("Unauthorized: Admin access required.", ex.getMessage());
     }
 
     // ================= SEARCH / SUGGESTIONS =================

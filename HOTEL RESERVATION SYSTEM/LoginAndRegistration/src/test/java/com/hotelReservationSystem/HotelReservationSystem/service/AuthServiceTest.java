@@ -58,13 +58,13 @@ class AuthServiceTest {
     void registerCustomer_ShouldSaveUserAndCustomer() {
         Customer customer = new Customer();
         customer.setEmail("cust@example.com");
-        customer.setPassword("plain");
+        customer.setPassword("plain123");
 
-        when(passwordEncoder.encode("plain")).thenReturn("encoded");
+        when(passwordEncoder.encode("plain123")).thenReturn("encoded");
 
         String result = authService.registerCustomer(customer);
 
-        assertEquals("Customer registered successfully", result);
+        assertEquals( "Customer registered successfully",result);
         verify(userRepository).save(any(User.class));
         verify(customerRepository).save(any(Customer.class));
     }
@@ -73,9 +73,9 @@ class AuthServiceTest {
     void registerAdmin_ShouldSaveUserAndAdmin() {
         Admin admin = new Admin();
         admin.setEmail("admin@example.com");
-        admin.setPassword("plain");
+        admin.setPassword("plain123");
 
-        when(passwordEncoder.encode("plain")).thenReturn("encoded");
+        when(passwordEncoder.encode("plain123")).thenReturn("encoded");
 
         String result = authService.registerAdmin(admin);
 

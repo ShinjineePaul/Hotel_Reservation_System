@@ -29,7 +29,6 @@ public class JwtService {
     public Collection<SimpleGrantedAuthority> extractRoles(String token) {
         Claims claims = getAllClaims(token);
 
-        // Handle both "roles" (as list) and "role" (as single string)
         Object rolesClaim = claims.get("roles");
         if (rolesClaim instanceof List) {
             List<?> roles = (List<?>) rolesClaim;
@@ -45,7 +44,7 @@ public class JwtService {
             return Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + singleRole));
         }
 
-        return Collections.emptyList(); // No roles found
+        return Collections.emptyList();
     }
 
     private Claims getAllClaims(String token) {

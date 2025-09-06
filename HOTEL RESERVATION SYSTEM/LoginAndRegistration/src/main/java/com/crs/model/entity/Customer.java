@@ -30,12 +30,15 @@ public class Customer {
     private String address;
 
     @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must be 10 digits")
+    @NotBlank(message = "Phone no. is required")
     private String phone;
 
     @Pattern(regexp = "^[0-9]{12}$", message = "Aadhar number must be 12 digits")
+    @NotBlank(message = "Aadhar Number is required")
     @Column(unique = true)
     private String aadharNumber;
 
     @Pattern(regexp = "^[0-9]{6}$", message = "Pin code must be 6 digits")
+    @NotBlank(message = "PIN code is required")
     private String pin_code;
 }

@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface ReservationService {
 
-    Reservation reserveRoom(ReserveRoomRequestDto request, String token);
+    Reservation reserveRoom(ReserveRoomRequestDto request);
 
     Reservation editReservation(Integer reservationId, EditReservationRequestDto request);
 

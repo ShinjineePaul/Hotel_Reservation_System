@@ -36,7 +36,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         jwt = authHeader.substring(7);
-        String username = jwtService.extractUsername(jwt);
+        String username = jwtService.extractEmail(jwt);
 
         if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             var authorities = jwtService.extractRoles(jwt);
